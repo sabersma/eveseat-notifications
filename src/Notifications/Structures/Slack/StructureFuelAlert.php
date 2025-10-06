@@ -84,16 +84,20 @@ class StructureFuelAlert extends AbstractSlackNotification
                 });
             })
             ->attachment(function ($attachment) {
+                // 检查 listOfTypesAndQty 非空且为数组
+                if (!empty($this->notification->text['listOfTypesAndQty']) && is_array($this->notification->text['listOfTypesAndQty'])) {
+                    foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
+                        // 检查 item 是数组且长度大于2
+                        if (is_array($item) && count($item) > 2) {
+                            $attachment->field(function ($field) use ($item) {
+                                $type = InvType::find($item[1]);
+                                $quantity = $item[0];
 
-                foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
-
-                    $attachment->field(function ($field) use ($item) {
-                        $type = InvType::find($item[1]);
-                        $quantity = $item[0];
-
-                        $field->title($type->typeName)
-                            ->content($quantity);
-                    });
+                                $field->title($type->typeName)
+                                    ->content($quantity);
+                            });
+                        }
+                    }
                 }
 
                 $attachment->color('#439fe0');

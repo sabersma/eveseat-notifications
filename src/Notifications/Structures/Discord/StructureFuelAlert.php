@@ -94,14 +94,20 @@ class StructureFuelAlert extends AbstractDiscordNotification
                 });
             })
             ->embed(function (DiscordEmbed $embed) {
-                foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
-                    $embed->field(function (DiscordEmbedField $field) use ($item) {
-                        $type = InvType::find($item[1]);
-                        $quantity = $item[0];
+                // 检查 listOfTypesAndQty 是否存在且不为空
+                if (!empty($this->notification->text['listOfTypesAndQty']) && is_array($this->notification->text['listOfTypesAndQty'])) {
+                    foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
+                        // 检查 item 是否为数组且长度大于等于2
+                        if (is_array($item) && count($item) >= 2) {
+                            $embed->field(function (DiscordEmbedField $field) use ($item) {
+                                $type = InvType::find($item[1]);
+                                $quantity = $item[0];
 
-                        $field->name($type->typeName)
-                            ->value($quantity);
-                    });
+                                $field->name($type->typeName)
+                                    ->value($quantity);
+                            });
+                        }
+                    }
                 }
 
                 $embed->color(DiscordMessage::INFO);

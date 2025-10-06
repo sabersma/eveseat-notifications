@@ -34,7 +34,7 @@ use Seat\Notifications\Traits\NotificationTools;
  *
  * @package Seat\Notifications\Notifications\Structures
  */
-class StructureFuelAlert extends AbstractMailNotification
+class c extends AbstractMailNotification
 {
     use NotificationTools;
 
@@ -73,13 +73,18 @@ class StructureFuelAlert extends AbstractMailNotification
             )
             ->line('Find bellow the remaining items :');
 
-        foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
-            $type = InvType::find($item[1]);
-            $quantity = $item[0];
+        if (!empty($this->notification->text['listOfTypesAndQty']) && is_array($this->notification->text['listOfTypesAndQty'])) {
+            foreach ($this->notification->text['listOfTypesAndQty'] as $item) {
+                // 检查 item 是否为数组且长度大于等于2
+                if (is_array($item) && count($item) >= 2) {
+                    $type = InvType::find($item[1]);
+                    $quantity = $item[0];
 
-            $mail->line(
-                sprintf(' - %s : %d', $type->typeName, $quantity)
-            );
+                    $mail->line(
+                        sprintf(' - %s : %d', $type->typeName, $quantity)
+                    );
+                }
+            }
         }
 
         return $mail;
