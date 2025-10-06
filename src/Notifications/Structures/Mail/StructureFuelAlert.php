@@ -34,7 +34,7 @@ use Seat\Notifications\Traits\NotificationTools;
  *
  * @package Seat\Notifications\Notifications\Structures
  */
-class c extends AbstractMailNotification
+class StructureFuelAlert extends AbstractMailNotification
 {
     use NotificationTools;
 
