@@ -64,6 +64,9 @@ class NotificationsServiceProvider extends AbstractSeatPlugin
         // Register alerts
         $this->add_alerts();
 
+        // Register commands
+        $this->addCommands();
+
         $this->add_views();
 
         // Inform Laravel how to load migrations
@@ -78,6 +81,16 @@ class NotificationsServiceProvider extends AbstractSeatPlugin
 
         // rate limiting for slack/discord
         $this->add_rate_limiters();
+    }
+
+    /**
+     * Register console commands.
+     */
+    private function addCommands()
+    {
+        $this->commands([
+            \Seat\Notifications\Commands\EsiUpdateNotificationsFiltered::class,
+        ]);
     }
 
     /**
